@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2933">
+  <meta name="description" content="Play chess against a robot in your browser, on any device. No install, no account.">
+  <title>Chess for Devices</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231f2933'/%3E%3Ctext x='8' y='13' font-size='13' text-anchor='middle' fill='white'%3E%E2%99%9E%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>Chess for Devices</h1>
+      <p class="sub">Play against the robot &middot; works on phone, tablet and desktop</p>
+    </header>
+
+    <div class="layout">
+      <section class="board-col">
+        <div id="status" class="status" role="status" aria-live="polite">Loading&hellip;</div>
+        <div id="board-wrap" class="board-wrap">
+          <div id="board" class="board" aria-label="Chess board"></div>
+          <div id="promo" class="overlay" hidden>
+            <div class="card">
+              <p>Promote to</p>
+              <div id="promo-buttons" class="promo-buttons"></div>
+            </div>
+          </div>
+          <div id="banner" class="overlay" hidden>
+            <div class="card">
+              <p id="banner-text" class="banner-text"></p>
+              <button id="banner-new" type="button" class="primary">New game</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel">
+        <div class="controls">
+          <label>Play as
+            <select id="side">
+              <option value="w">White</option>
+              <option value="b">Black</option>
+              <option value="r">Random</option>
+            </select>
+          </label>
+          <label>Robot level
+            <select id="level"></select>
+          </label>
+          <div class="buttons">
+            <button id="new" type="button" class="primary">New game</button>
+            <button id="undo" type="button">Undo</button>
+            <button id="flip" type="button">Flip board</button>
+          </div>
+          <p class="hint">Tap or click a piece, then a highlighted square. You can also drag. Strength depends on your device's speed.</p>
+        </div>
+        <div class="moves-box">
+          <h2>Moves</h2>
+          <div id="moves" class="moves"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+  <noscript><p class="noscript">This chess game needs JavaScript.</p></noscript>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
